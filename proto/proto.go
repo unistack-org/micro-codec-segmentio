@@ -32,8 +32,6 @@ func (c *protoCodec) Marshal(v interface{}, opts ...codec.Option) ([]byte, error
 	}
 
 	switch m := v.(type) {
-	case *codec.Frame:
-		return m.Data, nil
 	case *pb.Frame:
 		return m.Data, nil
 	}
@@ -69,9 +67,6 @@ func (c *protoCodec) Unmarshal(d []byte, v interface{}, opts ...codec.Option) er
 	}
 
 	switch m := v.(type) {
-	case *codec.Frame:
-		m.Data = d
-		return nil
 	case *pb.Frame:
 		m.Data = d
 		return nil
