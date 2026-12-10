@@ -121,8 +121,6 @@ func (c *jsonCodec) Marshal(v interface{}, opts ...codec.Option) ([]byte, error)
 	}
 
 	switch m := v.(type) {
-	case *codec.Frame:
-		return m.Data, nil
 	case *pb.Frame:
 		return m.Data, nil
 	case codec.RawMessage:
@@ -161,9 +159,6 @@ func (c *jsonCodec) Unmarshal(b []byte, v interface{}, opts ...codec.Option) err
 	}
 
 	switch m := v.(type) {
-	case *codec.Frame:
-		m.Data = b
-		return nil
 	case *pb.Frame:
 		m.Data = b
 		return nil
@@ -207,8 +202,6 @@ func (c *jsonCodecV2) Marshal(b []byte, v interface{}, opts ...codec.Option) ([]
 	}
 
 	switch m := v.(type) {
-	case *codec.Frame:
-		return m.Data, nil
 	case *pb.Frame:
 		return m.Data, nil
 	}
@@ -242,9 +235,6 @@ func (c *jsonCodecV2) Unmarshal(b []byte, v interface{}, opts ...codec.Option) e
 	}
 
 	switch m := v.(type) {
-	case *codec.Frame:
-		m.Data = b
-		return nil
 	case *pb.Frame:
 		m.Data = b
 		return nil
