@@ -3,7 +3,7 @@ module go.unistack.org/micro-codec-segmentio/v5
 go 1.26
 
 require (
-	github.com/segmentio/encoding v0.4.1
+	github.com/segmentio/encoding v0.5.4
 	go.unistack.org/micro-proto/v5 v5.0.0
 	go.unistack.org/micro/v5 v5.0.4
 	google.golang.org/protobuf v1.36.12
